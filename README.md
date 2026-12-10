@@ -145,6 +145,26 @@ latest-export-wins rule for INV-1002 and INV-1016, and every one of the 42 invoi
 and 5 exceptions matched field by field against the known answer (the Expected
 sheet shows which row failed, if any).
 
+### No Excel? Use Power BI Desktop (free)
+
+Power BI Desktop runs the same Power Query engine as Excel, and
+`powerquery/Invoices_Check.pq` does the same 18 checks inside Power Query, so no
+workbook formulas are needed.
+
+1. Install Power BI Desktop from the Microsoft Store and copy `data/raw` somewhere
+   simple, as above.
+2. Home > Transform data opens the Power Query editor. Home > New Source > Blank
+   Query, then Advanced Editor, and paste `powerquery/FolderPath.pq`. Name it
+   `FolderPath` and set the path.
+3. Add four more blank queries the same way: `Invoices_Staged`, `Invoices_Clean`,
+   `Invoices_Exceptions` and `Invoices_Check`, each pasted from its `.pq` file.
+4. Select `Invoices_Check`. The first row, Overall, should read **18 of 18 pass**
+   and PASS; any failing check says FAIL with what it got.
+
+`Invoices_Check` works in Excel too: add it as a fifth query and load it to a
+sheet. It is generated from the known answer by `scripts/build_check_query.py`,
+and CI fails if it falls out of date.
+
 Optional: copy `invoices_2026-11.csv` into the folder under a new name and press
 Refresh All. Everything should still pass, because the copy is removed as a
 duplicate. Delete the copy and refresh again.
@@ -167,7 +187,8 @@ technician), they get the same treatment.
 data/raw/                  three messy monthly exports (invented)
 data/expected_clean.csv    the known right answer
 powershell/                Clean-InvoiceExports.ps1
-powerquery/                FolderPath, Invoices_Staged, Invoices_Clean, Invoices_Exceptions
+powerquery/                FolderPath, Invoices_Staged, Invoices_Clean, Invoices_Exceptions,
+                           Invoices_Check (the self-test)
 scripts/                   sample data, reference version, checks, workbook builders
 tools/pq-parse/            Power Query syntax check (Microsoft's parser)
 output/                    clean.csv, exceptions.csv, the summary workbook, the Excel check
