@@ -7,3 +7,4 @@ __pycache__/
 Thumbs.db
 # Scratch runs (the committed output/ folder is the published result)
 tmp/
+node_modules/

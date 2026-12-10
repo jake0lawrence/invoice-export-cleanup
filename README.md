@@ -110,42 +110,49 @@ clean.csv matches the known answer (42 invoices)
 
 - `scripts/check_workbook.py` recalculates the workbook in LibreOffice and checks
   every Summary formula against totals computed straight from the clean data.
+- `tools/pq-parse` parses the four Power Query files with Microsoft's own parser
+  for the language, so a missing comma or bracket is caught before Excel sees it.
+- `output/PowerQuery_Check.xlsx` runs the Power Query version inside Excel and
+  grades it (next section). `scripts/check_check_workbook.py` tests that workbook
+  itself: with nothing loaded every check says WAITING, with the right answer
+  every check says PASS, and with a planted wrong answer (a stale duplicate, a
+  one-cent error, a missing exception) the checks that should catch it say FAIL.
 
-The Power Query version was written to the same rules and reviewed line by
-line, but it has not yet been run inside Excel. The checklist below is that
-test.
+All of the above runs on every push in GitHub Actions
+(`.github/workflows/checks.yml`). Excel is the one thing that can't run there,
+which is what the check workbook is for.
 
-## Test it in Excel (10 steps)
+## Test it in Excel
 
-Excel for Windows or Mac with Power Query (Excel 2016 or later). About 15
-minutes. Every expected number below comes from the PowerShell output.
+Excel 2016 or later, Windows or Mac. About 10 minutes. The workbook does the
+checking; you only load the queries.
 
-1. Copy the `data/raw` folder somewhere simple, such as `C:\InvoiceDemo\data\raw`.
-2. Open a new blank workbook. Create the `FolderPath` parameter from
-   `powerquery/FolderPath.pq` and set its value to that folder.
-3. Create `Invoices_Staged` from its `.pq` file. The preview should show 53
-   rows (59 read, minus 3 blank rows and 3 footer rows) and no error banner.
-   Five of them have a Reason; the other 48 include 6 repeats across months.
-4. Create `Invoices_Clean` and `Invoices_Exceptions` the same way. Neither
-   should show an error.
-5. Close and Load `Invoices_Clean` to a new sheet. Expect **42 rows**, the first
-   INV-1013 dated 2026-09-02 and the last INV-1035 dated 2026-11-28.
-6. Load `Invoices_Exceptions` to a sheet. Expect **5 rows**: missing invoice
-   number, bad date `31/09/2026`, missing amount, unknown status `Disputed`,
-   bad amount `12O.00`.
-7. Check the Amount column is formatted as currency and the column total is
-   **$45,275.80**.
-8. Filter Status. Expect Paid **$35,000.00**, Unpaid **$9,940.65**, Partial
-   **$335.15** (collected 77.3 percent).
-9. Find INV-1002 and INV-1016. Both should read **Paid** with a later
-   `SourceFile`, because the latest export wins.
-10. Add a copy of `invoices_2026-11.csv` to the folder under a new name and
-    press Refresh All. The clean count should stay at 42 (duplicates removed).
-    Delete the copy and refresh again.
+1. Copy the `data/raw` folder somewhere simple, such as `C:\InvoiceDemo\raw`.
+2. Open `output/PowerQuery_Check.xlsx`. The Check sheet says WAITING.
+3. Data > Get Data > From Other Sources > Blank Query. In the Advanced Editor,
+   paste `powerquery/FolderPath.pq`, name the query `FolderPath` and set the
+   path to the folder from step 1.
+4. Add three more blank queries, named exactly `Invoices_Staged`,
+   `Invoices_Clean` and `Invoices_Exceptions`, each pasted from its `.pq` file.
+5. Close & Load To: load `Invoices_Clean` and `Invoices_Exceptions` as tables on
+   new sheets; set the other two to Only Create Connection.
+6. Open the Check sheet. The top line should read **ALL 18 CHECKS PASS**.
 
-If any step differs, note the step number and the message. The usual causes
-are a folder path typo (step 2) or a regional date setting, which the
-`Culture = "en-US"` in `ParseDate` is there to prevent.
+The 18 checks cover the row counts (42 clean, 5 exceptions), the totals ($45,275.80
+billed; $35,000.00 paid, $9,940.65 unpaid, $335.15 partial), that dates and amounts
+loaded as real dates and numbers, no duplicate invoices, the sort order, the
+latest-export-wins rule for INV-1002 and INV-1016, and every one of the 42 invoices
+and 5 exceptions matched field by field against the known answer (the Expected
+sheet shows which row failed, if any).
+
+Optional: copy `invoices_2026-11.csv` into the folder under a new name and press
+Refresh All. Everything should still pass, because the copy is removed as a
+duplicate. Delete the copy and refresh again.
+
+If a check fails, the red row and the Expected sheet say where. The usual causes
+are a folder path typo or a query named differently from the list above (the
+checks find the tables by name). Regional date settings should not matter:
+`ParseDate` fixes `Culture = "en-US"`.
 
 ## Reusing it for your files
 
@@ -161,8 +168,10 @@ data/raw/                  three messy monthly exports (invented)
 data/expected_clean.csv    the known right answer
 powershell/                Clean-InvoiceExports.ps1
 powerquery/                FolderPath, Invoices_Staged, Invoices_Clean, Invoices_Exceptions
-scripts/                   sample data, reference version, checks, workbook builder
-output/                    clean.csv, exceptions.csv, the workbook, the preview image
+scripts/                   sample data, reference version, checks, workbook builders
+tools/pq-parse/            Power Query syntax check (Microsoft's parser)
+output/                    clean.csv, exceptions.csv, the summary workbook, the Excel check
+                           workbook, the preview image
 ```
 
 ## License

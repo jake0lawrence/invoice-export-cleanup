@@ -1,0 +1,12 @@
+{
+  "name": "pq-parse",
+  "private": true,
+  "description": "Syntax check for the Power Query (M) files, using Microsoft's own parser",
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs ../../powerquery"
+  },
+  "dependencies": {
+    "@microsoft/powerquery-parser": "6.1.0"
+  }
+}

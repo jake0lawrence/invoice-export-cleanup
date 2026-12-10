@@ -1,0 +1,47 @@
+name: Checks
+
+# Every push and pull request: parse the Power Query files, run the PowerShell
+# and Python versions against the known answer, and recalculate both workbooks.
+# Excel itself is not on GitHub's runners; output/PowerQuery_Check.xlsx is the
+# test you run there (see README, "Test it in Excel").
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Power Query syntax (Microsoft's parser)
+        run: npm ci && npm run check
+        working-directory: tools/pq-parse
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+
+      - name: PowerShell and Python agree with the known answer
+        run: python3 scripts/verify.py pwsh
+
+      - name: Install LibreOffice (recalculates the workbooks)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-calc-nogui
+
+      - name: Summary workbook formulas
+        run: python3 scripts/check_workbook.py
+
+      - name: Check workbook says PASS, FAIL and WAITING when it should
+        run: |
+          python3 scripts/build_check_workbook.py
+          python3 scripts/check_check_workbook.py
