@@ -1,0 +1,6 @@
+﻿SourceFile,RowNumber,InvoiceNumber,Reason
+invoices_2026-09.csv,16,,Missing invoice number
+invoices_2026-09.csv,17,INV-1999,Bad date '31/09/2026'
+invoices_2026-10.csv,19,INV-2001,Missing amount
+invoices_2026-10.csv,20,INV-2002,Unknown status 'Disputed'
+invoices_2026-11.csv,19,INV-2003,Bad amount '12O.00'

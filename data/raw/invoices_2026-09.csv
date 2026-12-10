@@ -1,0 +1,19 @@
+Invoice #,Date,Customer,Amount,Status
+inv-1001,2026-09-27,Oak  Hollow HOA,$1900.20,Paid
+ INV-1002 ,14-Sep-2026,Greenleaf Florist,"$1,098.60",Open
+1003,9/23/2026,Oak  Hollow HOA,$511.20,unpaid
+1004,9/15/2026,  Greenleaf Florist,$1876.85,Paid
+inv-1005,9/28/2026,  Summit Fitness Studio,(62.85),paid
+ INV-1006 ,9/16/2026,  Summit Fitness Studio,105.45,PAID 
+1007,9/9/2026,Maple  Street Bakery,1439.15,Paid
+1008,12-Sep-2026,Lakeside Auto Body,"$1,319.50",paid
+,,,,
+ INV-1009 ,4-Sep-2026,Cedar Park Library Friends,1628.65,paid
+INV-1010,9/5/2026,  Harbor View Apartments,(63.35),Paid
+inv-1011,2026-09-07,Riverbend  Dental LLC,($29.70),Paid
+INV-1012,2026-09-16,Harbor View Apartments,461.50,PAID 
+ INV-1013 ,2026-09-02,  Lakeside Auto Body,1741.70,Unpaid
+INV-1014,11-Sep-2026,  Maple Street Bakery,1907.20,Paid
+,9/30/2026,Greenleaf Florist,$310.00,Paid
+INV-1999,31/09/2026,Bluebird Daycare,$95.00,Unpaid
+Total,,,see report,

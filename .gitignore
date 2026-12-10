@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+# Excel lock files and OS clutter
+~$*
+.DS_Store
+Thumbs.db
+# Scratch runs (the committed output/ folder is the published result)
+tmp/

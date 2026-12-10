@@ -1,0 +1,43 @@
+InvoiceNumber,InvoiceDate,Customer,Amount,Status
+INV-1013,2026-09-02,Lakeside Auto Body,1741.70,Paid
+INV-1009,2026-09-04,Cedar Park Library Friends,1628.65,Paid
+INV-1010,2026-09-05,Harbor View Apartments,-63.35,Paid
+INV-1011,2026-09-07,Riverbend Dental LLC,-29.70,Paid
+INV-1007,2026-09-09,Maple Street Bakery,1439.15,Paid
+INV-1014,2026-09-11,Maple Street Bakery,1907.20,Paid
+INV-1008,2026-09-12,Lakeside Auto Body,1319.50,Paid
+INV-1002,2026-09-14,Greenleaf Florist,1098.60,Paid
+INV-1004,2026-09-15,Greenleaf Florist,1876.85,Paid
+INV-1006,2026-09-16,Summit Fitness Studio,105.45,Paid
+INV-1012,2026-09-16,Harbor View Apartments,461.50,Paid
+INV-1003,2026-09-23,Oak Hollow HOA,511.20,Unpaid
+INV-1001,2026-09-27,Oak Hollow HOA,1900.20,Paid
+INV-1005,2026-09-28,Summit Fitness Studio,-62.85,Paid
+INV-1021,2026-10-01,Maple Street Bakery,-51.50,Paid
+INV-1019,2026-10-03,Lakeside Auto Body,565.85,Paid
+INV-1022,2026-10-04,Riverbend Dental LLC,226.90,Paid
+INV-1027,2026-10-05,Maple Street Bakery,1571.60,Paid
+INV-1015,2026-10-09,Greenleaf Florist,380.95,Unpaid
+INV-1017,2026-10-09,Oak Hollow HOA,1534.40,Paid
+INV-1016,2026-10-12,Cedar Park Library Friends,1098.20,Paid
+INV-1024,2026-10-13,Greenleaf Florist,1387.35,Unpaid
+INV-1025,2026-10-14,Northgate Pharmacy,335.15,Partial
+INV-1026,2026-10-18,Lakeside Auto Body,328.05,Paid
+INV-1020,2026-10-20,Harbor View Apartments,1567.05,Paid
+INV-1023,2026-10-26,Greenleaf Florist,1690.25,Unpaid
+INV-1018,2026-10-27,Bluebird Daycare,932.65,Unpaid
+INV-1028,2026-10-28,Bluebird Daycare,2144.65,Paid
+INV-1040,2026-11-02,Maple Street Bakery,385.95,Paid
+INV-1039,2026-11-03,Summit Fitness Studio,2293.90,Paid
+INV-1031,2026-11-09,Oak Hollow HOA,687.85,Paid
+INV-1041,2026-11-09,Riverbend Dental LLC,1788.80,Paid
+INV-1038,2026-11-11,Maple Street Bakery,2262.35,Unpaid
+INV-1042,2026-11-14,Summit Fitness Studio,-28.35,Paid
+INV-1030,2026-11-15,Bluebird Daycare,1305.20,Unpaid
+INV-1034,2026-11-15,Riverbend Dental LLC,788.65,Paid
+INV-1033,2026-11-16,Northgate Pharmacy,2298.20,Paid
+INV-1032,2026-11-20,Bluebird Daycare,1470.70,Unpaid
+INV-1037,2026-11-21,Northgate Pharmacy,1963.55,Paid
+INV-1036,2026-11-26,Summit Fitness Studio,180.00,Paid
+INV-1029,2026-11-27,Oak Hollow HOA,382.15,Paid
+INV-1035,2026-11-28,Cedar Park Library Friends,1951.20,Paid
